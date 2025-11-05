@@ -5,39 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darshana Meena - Frontend Developer Portfolio</title>
     
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <style>
         /* Inter font is standard, setting body font family */
         body { 
             font-family: 'Inter', sans-serif; 
-            scroll-behavior: smooth; /* Smooth scrolling for anchors */
+            scroll-behavior: smooth;
+            
+            /* Subtle Grid Pattern Background for premium look */
+            background-image: 
+                linear-gradient(rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.95)), /* Dark Overlay for readability */
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8"><rect width="8" height="8" fill="none"/><path d="M0 0h8v1H0zM0 7h8v1H0zM0 0h1v8H0zM7 0h1v8H7z" fill="%23233147" opacity="0.15"/></svg>'); 
+            background-color: #111827; /* Fallback for gray-900 */
+            background-attachment: fixed; 
         }
         
         /* Custom Scrollbar for a premium look (Cyan Accent) */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1f2937; /* Dark Slate Gray-800 */ }
-        ::-webkit-scrollbar-thumb { background: #22d3ee; /* Cyan-400 */ border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; /* Cyan-500 */ }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #22d3ee; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        /* Custom Styles */
+        .skill-pill {
+            @apply bg-gray-700 text-cyan-400 text-sm font-semibold px-3 py-1 rounded-full transition-colors hover:bg-gray-600;
+        }
+
+        .card-project {
+            @apply bg-gray-800 rounded-xl shadow-xl overflow-hidden border border-gray-700 transition-all duration-300 hover:shadow-cyan-500/50 hover:border-cyan-400/50;
+        }
+
+        .contact-box {
+            @apply bg-gray-800 p-8 rounded-xl shadow-xl border border-gray-700 transition-all duration-300 hover:shadow-cyan-500/30 hover:border-cyan-400/50 mb-6;
+        }
     </style>
 </head>
 
-<body class="bg-gray-900 text-slate-100 antialiased">
+<body class="antialiased">
     
-    <!-- Header / Navigation (Sticky) -->
     <header id="header" class="fixed top-0 w-full bg-gray-900/90 backdrop-blur-md z-50 shadow-lg shadow-gray-900/50">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex items-center justify-between py-4">
-                <!-- Logo -->
                 <a class="text-2xl font-black text-cyan-400 tracking-wider hover:text-cyan-300 transition-colors" href="#home">
                     <span class="border-2 border-cyan-400 px-2 py-1 rounded-md">D.M.</span>
                     <span class="hidden sm:inline ml-2 text-slate-100">Darshana Meena</span>
                 </a>
                 
-                <!-- Desktop Nav -->
                 <div id="desktop-nav" class="hidden md:flex space-x-2">
                     <a class="nav-link text-gray-400 hover:text-cyan-400 px-3 py-2 rounded-lg transition-all text-lg font-medium" href="#home">Home</a>
                     <a class="nav-link text-gray-400 hover:text-cyan-400 px-3 py-2 rounded-lg transition-all text-lg font-medium" href="#about">About</a>
@@ -46,14 +61,12 @@
                     <a class="nav-link text-gray-400 hover:text-cyan-400 px-3 py-2 rounded-lg transition-all text-lg font-medium" href="#contact">Contact</a>
                 </div>
 
-                <!-- Mobile Menu Button -->
                 <button id="menu-button" class="md:hidden text-cyan-400 focus:outline-none p-2 rounded-md hover:bg-gray-800">
-                    <i class="fas fa-bars text-xl"></i>
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
                 </button>
             </nav>
         </div>
         
-        <!-- Mobile Menu (Overlay/Drawer style) -->
         <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-gray-900 border-t border-gray-800 shadow-xl py-4">
             <div class="flex flex-col items-center space-y-4">
                 <a class="nav-link text-gray-400 hover:text-cyan-400 py-2 transition-colors text-lg font-medium w-full text-center" href="#home">Home</a>
@@ -65,14 +78,12 @@
         </div>
     </header>
 
-    <main>
+    <main class="text-slate-100">
         
-        <!-- 1. Hero Section -->
-        <section id="home" class="min-h-screen flex items-center pt-24 pb-16">
+        <section id="home" class="min-h-screen flex items-center pt-32 pb-10">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-12 items-center">
                     
-                    <!-- Left Column: Text and Buttons -->
                     <div class="lg:col-span-7 text-center lg:text-left">
                         <p class="text-cyan-400 text-lg font-medium mb-3">Hello! I am,</p>
                         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight text-slate-100 mb-2">
@@ -87,17 +98,14 @@
                         </p>
                         
                         <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-5 mb-10">
-                            <!-- Primary Button (Cyan Accent) -->
                             <a href="Updated_resume_DMeena.pdf" target="_blank" class="px-8 py-3 text-lg font-semibold rounded-lg bg-cyan-400 text-gray-900 transition-all duration-300 hover:bg-cyan-300 hover:shadow-xl hover:shadow-cyan-500/30" download>
                                 <i class="fas fa-file-download mr-2"></i> Download Resume
                             </a>
-                            <!-- Secondary Button (Bordered) -->
                             <a href="#projects" class="px-8 py-3 text-lg font-semibold rounded-lg border-2 border-cyan-400 text-cyan-400 transition-all duration-300 hover:bg-cyan-400 hover:text-gray-900">
                                 View Portfolio <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                         </div>
                         
-                        <!-- Social Icons -->
                         <div class="flex justify-center lg:justify-start space-x-6 mt-8">
                             <a href="https://www.linkedin.com/in/darshana-meena-b75785320" target="_blank" class="text-gray-400 hover:text-cyan-400 text-3xl transition-colors"><i class="fab fa-linkedin"></i></a>
                             <a href="mailto:darshnameena0@gmail.com" target="_blank" class="text-gray-400 hover:text-cyan-400 text-3xl transition-colors"><i class="fas fa-envelope"></i></a>
@@ -105,76 +113,77 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Profile Image Placeholder -->
                     <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                        <div class=" bg-gray-800 rounded-full border border-gray-700 shadow-2xl shadow-gray-800/50 transition-all duration-500 hover:shadow-cyan-500/30 hover:rotate-1">
-                            <!-- Placeholder image with Cyan/Indigo colors -->
-                            <img src="pro_me.png" class="  rounded-full" alt="Darshana Meena Profile Image"> 
+                        <div class="w-full max-w-sm lg:max-w-md bg-gray-900 rounded-full border-2 border-cyan-400 shadow-2xl shadow-cyan-500/50 transition-all duration-500 hover:shadow-cyan-400/80 hover:scale-[1.02] aspect-square p-2">
+                            <img src="pro_me_UP.png" class=" rounded-full" alt="Darshana Meena Profile Image"> 
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. About Me Section -->
-        <section id="about" class="py-20 lg:py-28">
+        
+
+        <section id="about" class="py-16 lg:py-20">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 
-                <!-- Section Header -->
-                <div class="text-center mb-12">
+                <div class="text-center mb-10">
                     <h2 class="text-4xl font-extrabold text-slate-100 relative inline-block">
                         <span class="text-cyan-400 text-lg font-medium block mb-1">About Me</span>
-                        About Me
+                        My Background and Goals
                     </h2>
                     <div class="w-16 h-1 bg-cyan-400 rounded-full mx-auto mt-2"></div>
-                    <p class="text-gray-400 mt-4 text-xl">My Education and Career Goals</p>
+                    <p class="text-gray-400 mt-4 text-xl">My Professional Journey and Education</p>
                 </div>
                 
                 <div class="max-w-5xl mx-auto bg-gray-800 p-6 sm:p-10 rounded-2xl shadow-2xl shadow-gray-900/50">
-                    <h3 class="text-2xl font-bold text-cyan-400 mb-4"><i class="fas fa-rocket mr-3"></i> Career Objective</h3>
+                    
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-4"><i class="fas fa-bullseye mr-3"></i> Career Objective</h3>
                     <p class="text-gray-300 mb-8 border-b border-gray-700 pb-6">
-                        Seeking a challenging role in a reputable organization to utilize my technical and management skills for the organization's growth, maximize self-growth, and enhance my knowledge about new and emerging trends in the IT sector.
+                        Looking for a challenging role in a reputable organization to utilize my technical and management skills for the growth of the organization as well as to maximize self-growth and to enhance my knowledge about new and emerging trends in the IT sector.
                     </p>
                     
                     <h3 class="text-2xl font-bold text-cyan-400 mb-6"><i class="fas fa-graduation-cap mr-3"></i> Education History</h3>
-                    
-                    <!-- Timeline using a simple list with border for effect -->
-                    <ol class="relative border-l border-gray-700 ml-4">                  
+                    <ol class="relative border-l border-gray-700 ml-4">                  
                         <li class="mb-8 ml-6">
                             <span class="absolute flex items-center justify-center w-5 h-5 bg-cyan-400 rounded-full -left-2.5 ring-4 ring-gray-800"></span>
                             <div class="bg-gray-700/50 p-4 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
-                                <h4 class="text-xl font-semibold text-cyan-400">Bachelor of Computer Science (B.C.S)</h4>
+                                <h4 class="text-xl font-semibold text-cyan-400">Master of Computer Applications (MCA)</h4>
+                                <p class="text-gray-300 font-medium">Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore</p>
+                                <time class="block mb-2 text-sm font-normal leading-none text-red-400">Current Study (1st Sem)</time>
+                            </div>
+                        </li>
+                         <li class="ml-6">
+                            <span class="absolute flex items-center justify-center w-5 h-5 bg-cyan-400 rounded-full -left-2.5 ring-4 ring-gray-800"></span>
+                            <div class="bg-gray-700/50 p-4 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
+                                <h4 class="text-xl font-semibold text-cyan-400">Bachelors of Computer Science</h4>
                                 <p class="text-gray-300 font-medium">DAVV University, Indore, Madhya Pradesh</p>
-                                <time class="block mb-2 text-sm font-normal leading-none text-gray-400">Jul 2022 - Jun 2025 | CGPA: 7.05</time>
-                            </div>
-                        </li>
-                        <li class="mb-8 ml-6">
-                            <span class="absolute flex items-center justify-center w-5 h-5 bg-cyan-400 rounded-full -left-2.5 ring-4 ring-gray-800"></span>
-                            <div class="bg-gray-700/50 p-4 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
-                                <h4 class="text-xl font-semibold text-cyan-400">12th Grade (M.P. Board)</h4>
-                                <p class="text-gray-300 font-medium">Govt. High. Sec. School Khamkheda</p>
-                                <time class="block mb-2 text-sm font-normal leading-none text-gray-400">Jul 2021 - Jun 2022 | Percentage: 63.00%</time>
-                            </div>
-                        </li>
-                        <li class="ml-6">
-                            <span class="absolute flex items-center justify-center w-5 h-5 bg-cyan-400 rounded-full -left-2.5 ring-4 ring-gray-800"></span>
-                            <div class="bg-gray-700/50 p-4 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
-                                <h4 class="text-xl font-semibold text-cyan-400">10th Grade (M.P. Board)</h4>
-                                <p class="text-gray-300 font-medium">Saraswati High School Khamkheda</p>
-                                <time class="block mb-2 text-sm font-normal leading-none text-gray-400">Jul 2019 - Jun 2020 | Percentage: 67.75%</time>
+                                <time class="block mb-2 text-sm font-normal leading-none text-gray-400">Jul 2022 - Jun 2025 | CGPA: 7.05 </time>
                             </div>
                         </li>
                     </ol>
+
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-6 mt-8"><i class="fas fa-laptop-code mr-3"></i> Professional Development & Training</h3>
+                    <ol class="relative border-l border-gray-700 ml-4">
+                        <li class="ml-6">
+                            <span class="absolute flex items-center justify-center w-5 h-5 bg-cyan-400 rounded-full -left-2.5 ring-4 ring-gray-800"></span>
+                            <div class="bg-gray-700/50 p-4 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
+                                <h4 class="text-xl font-semibold text-cyan-400">Programming Language Training</h4>
+                                <p class="text-gray-300 font-medium">Joined a placement training course to enhance programming knowledge, learned various languages e.g., web designing and development language. Also worked with multiple frameworks and projects to sharpen development skills.</p>
+                            </div>
+                        </li>
+                    </ol>
+
                 </div>
             </div>
         </section>
 
-        <!-- 3. Skills Section -->
-        <section id="skills" class="py-20 lg:py-28 bg-gray-800/30">
+        
+
+        <section id="skills" class="py-16 lg:py-20 bg-gray-800/30">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 
-                <!-- Section Header -->
-                <div class="text-center mb-12">
+                <div class="text-center mb-10">
                     <h2 class="text-4xl font-extrabold text-slate-100 relative inline-block">
                         <span class="text-cyan-400 text-lg font-medium block mb-1">My Toolkit</span>
                         Technical Skills
@@ -184,40 +193,47 @@
                 </div>
                 
                 <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <!-- Web Technologies Card -->
                     <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 transition-all duration-300 hover:shadow-2xl hover:border-cyan-400/50">
-                        <h4 class="text-xl font-bold text-cyan-400 mb-4"><i class="fas fa-code mr-3"></i> Core Web Technologies</h4>
+                        <h4 class="text-xl font-bold text-cyan-400 mb-4"><i class="fas fa-code mr-3"></i> Web Technologies & Frameworks</h4>
                         <div class="flex flex-wrap gap-3">
                             <span class="skill-pill">
-                                <i class="fab fa-react mr-1"></i> React.js
+                                <i class="fab fa-react mr-1"></i> React
                             </span>
                             <span class="skill-pill">
-                                <i class="fab fa-js-square mr-1"></i> JavaScript (ES6+)
+                                <i class="fab fa-js-square mr-1"></i> JavaScript
+                            </span>
+                            <span class="skill-pill">
+                                <i class="fas fa-wind mr-1"></i> Tailwind CSS
+                            </span>
+                            <span class="skill-pill">
+                                <i class="fab fa-bootstrap mr-1"></i> Bootstrap
                             </span>
                             <span class="skill-pill">
                                 <i class="fab fa-html5 mr-1"></i> HTML5
                             </span>
                             <span class="skill-pill">
-                                <i class="fab fa-css3-alt mr-1"></i> CSS3 & SCSS
+                                <i class="fab fa-css3-alt mr-1"></i> CSS3
                             </span>
                         </div>
                     </div>
                     
-                    <!-- Frameworks and Tools Card -->
                     <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 transition-all duration-300 hover:shadow-2xl hover:border-cyan-400/50">
-                        <h4 class="text-xl font-bold text-cyan-400 mb-4"><i class="fas fa-tools mr-3"></i> Frameworks & Tools</h4>
+                        <h4 class="text-xl font-bold text-cyan-400 mb-4"><i class="fas fa-tools mr-3"></i> Other Skills & Tools</h4>
                         <div class="flex flex-wrap gap-3">
                             <span class="skill-pill">
-                                <i class="fas fa-wind mr-1"></i> Tailwind CSS (Expert)
+                                <i class="fas fa-database mr-1"></i> MySQL
                             </span>
                             <span class="skill-pill">
-                                <i class="fab fa-bootstrap mr-1"></i> Bootstrap 5
+                                <i class="fab fa-node-js mr-1"></i> Node.js (Basic)
+                            </span>
+                            <span class="skill-pill">
+                               ,  C / C++ (Basic)
+                            </span>
+                            <span class="skill-pill">
+                                <i class="fas fa-file-alt mr-1"></i> MS Office 
                             </span>
                             <span class="skill-pill">
                                 <i class="fab fa-git-alt mr-1"></i> Git / GitHub
-                            </span>
-                            <span class="skill-pill">
-                                <i class="fas fa-database mr-1"></i> MySQL (Basic)
                             </span>
                         </div>
                     </div>
@@ -225,12 +241,12 @@
             </div>
         </section>
 
-        <!-- 4. Projects Section -->
-        <section id="projects" class="py-20 lg:py-28">
+        
+
+        <section id="projects" class="py-16 lg:py-20">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 
-                <!-- Section Header -->
-                <div class="text-center mb-12">
+                <div class="text-center mb-10">
                     <h2 class="text-4xl font-extrabold text-slate-100 relative inline-block">
                         <span class="text-cyan-400 text-lg font-medium block mb-1">My Projects</span>
                         My Projects
@@ -241,57 +257,89 @@
                 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     
-                    <!-- Project 1: Student Management System (Key Project) -->
                     <div class="card-project group">
                         <img src="https://placehold.co/800x450/22d3ee/1f2937/png?text=Student+Management+System" class="w-full h-48 object-cover rounded-t-xl transition-opacity group-hover:opacity-90" alt="Student Management System Image">
                         <div class="p-6">
                             <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">Full-Stack</span>
                             <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Student Management System</h5>
-                            <p class="text-sm text-gray-400 italic mb-4">React | Tailwind | Node.js | MySQL</p>
+                            <p class="text-sm text-gray-400 italic mb-4">React | Node.js | MySQL | Tailwind CSS </p>
                             <p class="text-gray-300 text-base">
-                                A responsive web-based application for managing student registrations, course enrollments, batch schedules, and complete student records from a single, clean interface.
+                                A responsive web-based application developed to manage student registrations, course enrollments, batch schedules, and complete student records from a single interface.
                             </p>
+                            <ul class="list-disc list-inside text-sm text-gray-400 mt-3 space-y-1">
+                                <li>Built responsive UI using **React + Tailwind CSS**.</li>
+                                <li>Implemented student registration and record handling.</li>
+                                <li>Integrated **CRUD** operations (Add, Update, View).</li>
+                            </ul>
                             <a href="#" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
                                 View Details <i class="fas fa-arrow-right ml-2 text-sm"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Project 2: Image Gallery -->
                     <div class="card-project group">
                         <img src="https://placehold.co/800x450/475569/ffffff/png?text=Image+Gallery+UI" class="w-full h-48 object-cover rounded-t-xl transition-opacity group-hover:opacity-90" alt="Image Gallery Project Image">
                         <div class="p-6">
                             <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">Frontend UI</span>
                             <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Responsive Image Gallery</h5>
-                            <p class="text-sm text-gray-400 italic mb-4">HTML5 | CSS3 | JavaScript</p>
+                            <p class="text-sm text-gray-400 italic mb-4">HTML | CSS | JavaScript</p>
                             <p class="text-gray-300 text-base">
-                                Dynamic gallery featuring filtering options and smooth transitions, demonstrating strong core UI skills.
+                                A responsive gallery application featuring smooth transitions and filtering options. Demonstrates strong core UI skills.
                             </p>
-                            <a href="#" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
+                            <a href="https://darshanameena.github.io/CodeAlpha_Image_gallery/" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
                                 View Live Demo <i class="fas fa-arrow-right ml-2 text-sm"></i>
                             </a>
                         </div>
                     </div>
                     
-                    <!-- Project 3: Floral Bliss UI -->
                     <div class="card-project group">
                         <img src="https://placehold.co/800x450/374151/ffffff/png?text=Floral+Bliss+Website" class="w-full h-48 object-cover rounded-t-xl transition-opacity group-hover:opacity-90" alt="Floral Bliss UI Project Image">
                         <div class="p-6">
-                            <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">Static Design</span>
-                            <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Floral Bliss - UI Website</h5>
+                            <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">Static Website</span>
+                            <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Floral Bliss - UI Website Design</h5>
                             <p class="text-sm text-gray-400 italic mb-4">HTML | CSS | Bootstrap</p>
                             <p class="text-gray-300 text-base">
-                                A creative, aesthetic website UI design, showcasing layout and visual hierarchy skills.
+                                A flower-themed UI website design, showcasing layout and visual hierarchy skills.
                             </p>
                             <a href="#" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
                                 View Code <i class="fas fa-arrow-right ml-2 text-sm"></i>
                             </a>
                         </div>
                     </div>
+
+                    <div class="card-project group">
+                        <img src="https://placehold.co/800x450/10b981/1f2937/png?text=Kisan+Connect+Web" class="w-full h-48 object-cover rounded-t-xl transition-opacity group-hover:opacity-90" alt="Kisan Connect Project Image">
+                        <div class="p-6">
+                            <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">Informative Website</span>
+                            <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Kisan Connect</h5>
+                            <p class="text-sm text-gray-400 italic mb-4">HTML | CSS | JavaScript</p>
+                            <p class="text-gray-300 text-base">
+                                An informative website dedicated to providing agricultural information and resources for farmers.
+                            </p>
+                            <a href="http://kissan-sepia.vercel.app" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
+                                View Live <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card-project group">
+                        <img src="https://placehold.co/800x450/f97316/1f2937/png?text=Static+UI+Collection" class="w-full h-48 object-cover rounded-t-xl transition-opacity group-hover:opacity-90" alt="Static UI Collection Project Image">
+                        <div class="p-6">
+                            <span class="inline-block bg-cyan-400 text-gray-900 px-3 py-1 text-xs font-bold rounded-full mb-3">UI Practice</span>
+                            <h5 class="text-2xl font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Multiple Static UI Websites</h5>
+                            <p class="text-sm text-gray-400 italic mb-4">HTML | CSS | JavaScript</p>
+                            <p class="text-gray-300 text-base">
+                                A collection of various static UI websites built to practice and reinforce fundamental HTML, CSS, and JavaScript skills.
+                            </p>
+                            <a href="#" target="_blank" class="text-cyan-400 font-semibold mt-4 inline-flex items-center hover:text-cyan-300">
+                                View Collection <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
                     
                 </div>
                 
-                <div class="text-center mt-12">
+                <div class="text-center mt-10">
                     <a href="#contact" class="px-10 py-4 text-xl font-semibold rounded-lg border-2 border-cyan-400 text-cyan-400 transition-all duration-300 hover:bg-cyan-400 hover:text-gray-900">
                         View More Projects on GitHub <i class="fab fa-github ml-2"></i>
                     </a>
@@ -299,12 +347,12 @@
             </div>
         </section>
 
-        <!-- 5. Contact Section -->
-        <section id="contact" class="py-20 lg:py-28 bg-gray-800/30">
+        
+
+        <section id="contact" class="py-16 lg:py-20 bg-gray-800/30">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 
-                <!-- Section Header -->
-                <div class="text-center mb-12">
+                <div class="text-center mb-10">
                     <h2 class="text-4xl font-extrabold text-slate-100 relative inline-block">
                         <span class="text-cyan-400 text-lg font-medium block mb-1">Get In Touch</span>
                         Get In Touch
@@ -313,24 +361,21 @@
                     <p class="text-gray-400 mt-4 text-xl">Let's build something amazing together.</p>
                 </div>
                 
-                <div class=" text-center  md:grid-cols-3 gap-8 max-w-4xl mx-auto ">
-                    <!-- Email -->
-                    <div class="contact-box">
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto ">
+                    <div class="contact-box text-center">
                         <i class="fas fa-envelope text-4xl text-cyan-400 mb-3"></i>
                         <h6 class="font-bold text-slate-100 text-lg">Email</h6>
                         <p class="text-gray-300">darshnameena0@gmail.com</p>
                     </div>
-                    <!-- Phone -->
-                    <div class="contact-box">
+                    <div class="contact-box text-center">
                         <i class="fas fa-phone text-4xl text-cyan-400 mb-3"></i>
                         <h6 class="font-bold text-slate-100 text-lg">Phone</h6>
-                        <p class="text-gray-300">+91-8253052626</p>
+                        <p class="text-gray-300">+91-8253052626 </p>
                     </div>
-                    <!-- Location -->
-                    <div class="contact-box">
+                    <div class="contact-box text-center">
                         <i class="fas fa-map-marker-alt text-4xl text-cyan-400 mb-3"></i>
                         <h6 class="font-bold text-slate-100 text-lg">Location</h6>
-                        <p class="text-gray-300">Indore (M.P.), India</p>
+                        <p class="text-gray-300">Indore (M.P.), India </p>
                     </div>
                 </div>
                 
@@ -338,20 +383,65 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-gray-900 border-t border-gray-700/50 py-6 text-center">
         <div class="container mx-auto px-4">
             <p class="text-gray-400 text-sm">© 2025 Darshana Meena. All rights reserved. | Crafted with <i class="fas fa-heart text-red-500 mx-1"></i>.</p>
         </div>
     </footer>
 
-    <!-- Floating Scroll to Top Button -->
     <button id="scrollToTopBtn" class="fixed bottom-6 right-6 w-12 h-12 bg-cyan-400 text-gray-900 rounded-full shadow-lg shadow-cyan-500/50 flex items-center justify-center text-xl cursor-pointer opacity-0 transition-all duration-300 hover:bg-cyan-300 hover:shadow-xl hover:shadow-cyan-500/70">
         <i class="fas fa-arrow-up"></i>
     </button>
     
-    <script src="portfolio1_style.css">
-       
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const navLinks = document.querySelectorAll('#mobile-menu .nav-link');
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+            // --- 1. Mobile Menu Toggle Logic ---
+            menuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            // --- 2. Scroll to Top Button Logic ---
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0');
+                    scrollToTopBtn.classList.add('opacity-100');
+                } else {
+                    scrollToTopBtn.classList.remove('opacity-100');
+                    scrollToTopBtn.classList.add('opacity-0');
+                }
+            });
+
+            // Scroll to the top when the button is clicked
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
     </script>
 </body>
 </html>
